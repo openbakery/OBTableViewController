@@ -7,7 +7,7 @@ let package = Package(
         .iOS(.v14)
     ],
     products: [
-        .library(name: "OBTableViewController", targets: ["OBTableViewController"])
+        .library(name: "OBTableViewController", type: .dynamic, targets: ["OBTableViewController"])
     ],
     dependencies: [
         .package(

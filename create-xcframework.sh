@@ -10,7 +10,6 @@ fi
 
 VERSION=$1
 NAME=OBTableViewController
-PROJECT=$NAME.xcodeproj
 
 
 build() {
@@ -19,19 +18,19 @@ build() {
 	echo "Building $FRAMEWORK_NAME"
 
 	xcodebuild archive \
-    -project $PROJECT \
     -scheme $FRAMEWORK_NAME \
     -destination "generic/platform=iOS" \
     -archivePath "$ARCHIVE_DIRECTORY/$FRAMEWORK_NAME-iOS" \
     SKIP_INSTALL=NO \
+    INSTALL_PATH=/Library/Frameworks \
     BUILD_LIBRARY_FOR_DISTRIBUTION=YES | xcbeautify --disable-colored-output
 
 	xcodebuild archive \
-    -project $PROJECT \
     -scheme $FRAMEWORK_NAME \
     -destination "generic/platform=iOS Simulator" \
     -archivePath "$ARCHIVE_DIRECTORY/$FRAMEWORK_NAME-iOS_Simulator" \
     SKIP_INSTALL=NO \
+    INSTALL_PATH=/Library/Frameworks \
     BUILD_LIBRARY_FOR_DISTRIBUTION=YES | xcbeautify --disable-colored-output
 
 	xcodebuild -create-xcframework \
@@ -40,7 +39,9 @@ build() {
 		-output $ARCHIVE_DIRECTORY/${FRAMEWORK_NAME}.xcframework
 }
 
+
 build $NAME
+
 
 mkdir build/xcframework
 

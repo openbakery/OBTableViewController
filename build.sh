@@ -2,7 +2,6 @@
 
 
 NAME=OBTableViewController
-PROJECT=$NAME.xcodeproj
 SCHEME=$NAME
 SIMULATOR_NAME="iPhone 17"
 
